@@ -67,6 +67,7 @@ function playGame(){
             computer = getComputerChoice();
             result = playRound(human,computer);
         }
+        console.log(result);
         console.log("Human Score: ",humanScore);
         console.log("Computer Score: ",computerScore);
         round++;
