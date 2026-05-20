@@ -72,6 +72,12 @@ function playGame(){
         round++;
     }
 
+    if(humanScore >= computerScore){
+        console.log("You Win!");
+    }
+    else{
+        console.log("Noob!");
+    }
     console.log("Game End!");
 }
 
