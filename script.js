@@ -53,10 +53,14 @@ const boxbtn = document.createElement('div');
 const rock_btn = document.createElement('button');
 const paper_btn = document.createElement('button');
 const sciss_btn = document.createElement('button');
+const reset_btn = document.createElement('button');
 
 rock_btn.textContent = 'Rock';
 paper_btn.textContent = 'Paper';
 sciss_btn.textContent = 'Scissor';
+
+reset_btn.textContent = 'Play Again!';
+reset_btn.style.display = 'none';
 
 rock_btn.id= 'rock'
 paper_btn.id = 'paper';
@@ -66,6 +70,7 @@ boxbtn.appendChild(rock_btn);
 boxbtn.appendChild(paper_btn);
 boxbtn.appendChild(sciss_btn);
 document.body.appendChild(boxbtn);
+document.body.appendChild(reset_btn)
 
 const content = document.createElement('div');
 document.body.appendChild(content);
@@ -82,9 +87,23 @@ boxbtn.addEventListener('click',(e) =>{
             rock_btn.disabled = true;
             paper_btn.disabled = true;
             sciss_btn.disabled = true;
+            reset_btn.style.display = 'block';
         }
         content.style.whiteSpace = 'pre-line';
 
     }
 })
+
+reset_btn.addEventListener('click',(e) =>{
+    humanScore = 0;
+    computerScore = 0;
+
+    content.textContent = "";
+
+    rock_btn.disabled = false;
+    paper_btn.disabled =  false;
+    sciss_btn.disabled =  false;
+
+    reset_btn.style.display = 'none';
+});
 
